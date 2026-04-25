@@ -1,0 +1,15 @@
+version: 1
+applications:
+  - appRoot: .
+    backend:
+      phases:
+        preBuild:
+          commands:
+            - python --version
+        build:
+          commands:
+            - python -m pip install --upgrade pip
+            - pip install -r requirements.txt
+      cache:
+        paths:
+          - /root/.cache/pip/**/*
